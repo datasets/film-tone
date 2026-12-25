@@ -1,0 +1,285 @@
+{
+  "name": "film-tone",
+  "title": "How Films Feel: 40 Tone Scores for 11,000 Films",
+  "description": "How warm, bleak, funny, slow or thought-provoking a film is, scored on 40 scales for 11,182 films. Half are measured from MovieLens viewer tags and half are estimated from Wikipedia articles. Non-commercial use only.",
+  "keywords": [
+    "film tone",
+    "movie mood dataset",
+    "film recommendation",
+    "movielens tag genome",
+    "movie features csv"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-NC-3.0",
+      "title": "Creative Commons Attribution-NonCommercial 3.0",
+      "path": "https://creativecommons.org/licenses/by-nc/3.0/"
+    }
+  ],
+  "sources": [
+    {
+      "title": "MovieLens Tag Genome 2021, GroupLens",
+      "path": "https://grouplens.org/datasets/movielens/tag-genome-2021/"
+    },
+    {
+      "title": "English Wikipedia",
+      "path": "https://en.wikipedia.org/"
+    },
+    {
+      "title": "Wikidata, through the Wikidata Query Service",
+      "path": "https://query.wikidata.org/"
+    }
+  ],
+  "status": "structured",
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-25"
+  },
+  "resources": [
+    {
+      "name": "tone",
+      "path": "data/film-tone.csv",
+      "title": "Tone scores: one row per film",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "wikidata_id"
+        ],
+        "fields": [
+          {
+            "name": "wikidata_id",
+            "type": "string",
+            "description": "Wikidata id of the film. The same id is used in films, film-plots and film-tone."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "English title on Wikidata."
+          },
+          {
+            "name": "year",
+            "type": "integer",
+            "description": "Year of first release."
+          },
+          {
+            "name": "basis",
+            "type": "string",
+            "description": "\"measured\": from MovieLens tag scores. \"estimated\": predicted from the film's Wikipedia article and Wikidata facts.",
+            "constraints": {
+              "enum": [
+                "measured",
+                "estimated"
+              ]
+            }
+          },
+          {
+            "name": "quality",
+            "type": "number",
+            "description": "How good viewers think the film is: average MovieLens rating blended with tags such as \"masterpiece\" and \"bad script\". Estimated for estimated films."
+          },
+          {
+            "name": "warm",
+            "type": "number",
+            "description": "Score for \"warm\". Built from the tags: heartwarming, feel-good, feel good movie, sweet, touching, affectionate, happy ending."
+          },
+          {
+            "name": "humane",
+            "type": "number",
+            "description": "Score for \"humane\". Built from the tags: humanity, compassionate, poignant, moving, life philosophy, redemption, morality."
+          },
+          {
+            "name": "bleak",
+            "type": "number",
+            "description": "Score for \"bleak\". Built from the tags: bleak, grim, depressing, harsh, downbeat, dark."
+          },
+          {
+            "name": "disturbing",
+            "type": "number",
+            "description": "Score for \"disturbing\". Built from the tags: disturbing, brutal, brutality, creepy, sexual abuse, rape, torture."
+          },
+          {
+            "name": "sad",
+            "type": "number",
+            "description": "Score for \"sad\". Built from the tags: sad, heartbreaking, tear jerker, melancholy, melancholic, bittersweet, tragedy."
+          },
+          {
+            "name": "tense",
+            "type": "number",
+            "description": "Score for \"tense\". Built from the tags: tense, suspense, suspenseful, claustrophobic, paranoia."
+          },
+          {
+            "name": "scary",
+            "type": "number",
+            "description": "Score for \"scary\". Built from the tags: scary, frightening, horror, eerie, supernatural."
+          },
+          {
+            "name": "violent",
+            "type": "number",
+            "description": "Score for \"violent\". Built from the tags: violent, violence, gory, bloody, gratuitous violence."
+          },
+          {
+            "name": "romantic",
+            "type": "number",
+            "description": "Score for \"romantic\". Built from the tags: romantic, romance, love story, love, relationships."
+          },
+          {
+            "name": "sentimental",
+            "type": "number",
+            "description": "Score for \"sentimental\". Built from the tags: sentimental, sappy, corny, chick flick, girlie movie."
+          },
+          {
+            "name": "funny",
+            "type": "number",
+            "description": "Score for \"funny\". Built from the tags: funny, very funny, hilarious, comedy, humorous, humor."
+          },
+          {
+            "name": "silly",
+            "type": "number",
+            "description": "Score for \"silly\". Built from the tags: silly, silly fun, goofy, slapstick, farce, absurd, spoof."
+          },
+          {
+            "name": "witty",
+            "type": "number",
+            "description": "Score for \"witty\". Built from the tags: witty, clever, good dialogue, great dialogue, dialogue driven, quotable."
+          },
+          {
+            "name": "dark_humour",
+            "type": "number",
+            "description": "Score for \"dark humour\". Built from the tags: dark humor, black comedy, dark comedy, satire, satirical, cynical, irreverent."
+          },
+          {
+            "name": "quirky",
+            "type": "number",
+            "description": "Score for \"quirky\". Built from the tags: quirky, whimsical, off-beat comedy, eccentricity, weird, original."
+          },
+          {
+            "name": "thoughtful",
+            "type": "number",
+            "description": "Score for \"thoughtful\". Built from the tags: thought-provoking, philosophical, philosophy, intellectual, cerebral, reflective, intelligent."
+          },
+          {
+            "name": "meditative",
+            "type": "number",
+            "description": "Score for \"meditative\". Built from the tags: meditative, slow, slow paced, understated, lyrical, solitude, atmospheric."
+          },
+          {
+            "name": "fast",
+            "type": "number",
+            "description": "Score for \"fast\". Built from the tags: fast paced, action packed, chase, good action, fight scenes, exciting."
+          },
+          {
+            "name": "puzzling",
+            "type": "number",
+            "description": "Score for \"puzzling\". Built from the tags: complicated, complicated plot, confusing, twists & turns, plot twist, mindfuck, nonlinear."
+          },
+          {
+            "name": "surreal",
+            "type": "number",
+            "description": "Score for \"surreal\". Built from the tags: surreal, surrealism, dreamlike, enigmatic, hallucinatory."
+          },
+          {
+            "name": "arthouse",
+            "type": "number",
+            "description": "Score for \"arthouse\". Built from the tags: art house, artsy, criterion, golden palm, foreign, artistic."
+          },
+          {
+            "name": "character_led",
+            "type": "number",
+            "description": "Score for \"character-led\". Built from the tags: character study, complex characters, intimate, great acting, exceptional acting."
+          },
+          {
+            "name": "beautiful",
+            "type": "number",
+            "description": "Score for \"beautiful\". Built from the tags: beautifully filmed, cinematography, great cinematography, amazing cinematography, visually stunning, beautiful scenery."
+          },
+          {
+            "name": "stylised",
+            "type": "number",
+            "description": "Score for \"stylised\". Built from the tags: stylized, stylish, visually appealing, colourful, visual, surreal."
+          },
+          {
+            "name": "spectacle",
+            "type": "number",
+            "description": "Score for \"spectacle\". Built from the tags: special effects, big budget, epic, cgi, explosions."
+          },
+          {
+            "name": "musical",
+            "type": "number",
+            "description": "Score for \"musical\". Built from the tags: musical, music, great music, great soundtrack, awesome soundtrack, musicians."
+          },
+          {
+            "name": "family_life",
+            "type": "number",
+            "description": "Score for \"family life\". Built from the tags: family bonds, family, family drama, parenthood, dysfunctional family, father-son relationship."
+          },
+          {
+            "name": "friendship",
+            "type": "number",
+            "description": "Score for \"friendship\". Built from the tags: friendship, unlikely friendships, buddy movie."
+          },
+          {
+            "name": "growing_up",
+            "type": "number",
+            "description": "Score for \"growing up\". Built from the tags: coming of age, coming-of-age, adolescence, childhood, high school, teenager."
+          },
+          {
+            "name": "for_children",
+            "type": "number",
+            "description": "Score for \"for children\". Built from the tags: kids, children, kids and family, disney, animated, talking animals."
+          },
+          {
+            "name": "science_fiction",
+            "type": "number",
+            "description": "Score for \"science fiction\". Built from the tags: sci-fi, science fiction, scifi, space, future, futuristic."
+          },
+          {
+            "name": "big_ideas_sci_fi",
+            "type": "number",
+            "description": "Score for \"big ideas sci-fi\". Built from the tags: intelligent sci-fi, artificial intelligence, time travel, first contact, alternate reality, science."
+          },
+          {
+            "name": "fantasy",
+            "type": "number",
+            "description": "Score for \"fantasy\". Built from the tags: fantasy, magic, fantasy world, fairy tale, mythology."
+          },
+          {
+            "name": "crime",
+            "type": "number",
+            "description": "Score for \"crime\". Built from the tags: crime, mafia, gangster, heist, organized crime, detective."
+          },
+          {
+            "name": "mystery",
+            "type": "number",
+            "description": "Score for \"mystery\". Built from the tags: mystery, murder mystery, investigation, noir, neo-noir."
+          },
+          {
+            "name": "war",
+            "type": "number",
+            "description": "Score for \"war\". Built from the tags: war, wartime, military, wwii, anti-war."
+          },
+          {
+            "name": "political",
+            "type": "number",
+            "description": "Score for \"political\". Built from the tags: political, politics, social commentary, corruption, conspiracy."
+          },
+          {
+            "name": "true_story",
+            "type": "number",
+            "description": "Score for \"true story\". Built from the tags: true story, based on a true story, biopic, biographical, factual."
+          },
+          {
+            "name": "period",
+            "type": "number",
+            "description": "Score for \"period\". Built from the tags: period piece, costume drama, historical, history, 19th century."
+          },
+          {
+            "name": "faith",
+            "type": "number",
+            "description": "Score for \"faith\". Built from the tags: religion, god, catholicism, christianity, destiny."
+          }
+        ]
+      }
+    }
+  ]
+}
